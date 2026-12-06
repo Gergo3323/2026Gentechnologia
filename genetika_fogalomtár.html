@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genetika és géntechnológia – interaktív fogalomtár</title>
+<style>
+:root{
+ --ink:#17243b;--muted:#63718a;--paper:#f5f7fc;--white:#fff;
+ --blue:#4778e6;--teal:#16a6a0;--purple:#8b65d8;--orange:#e99a3b;--pink:#d96a9b;
+ --line:#e6eaf2;--shadow:0 12px 34px rgba(35,55,95,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{background:radial-gradient(circle at 85% 15%,#6b8df0 0,transparent 28%),linear-gradient(125deg,#172d55,#344e8a 62%,#247e87);color:white;padding:58px 22px 52px}
+.hero-inner,.wrap{max-width:1120px;margin:auto}
+.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#b9d8ff}
+h1{font-size:clamp(2rem,5vw,3.55rem);line-height:1.08;margin:14px 0 15px;max-width:760px}
+.hero p{max-width:690px;color:#e3eaff;margin:0;font-size:1.08rem}
+.hero-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.pill{border:1px solid #ffffff50;background:#ffffff16;border-radius:99px;padding:6px 12px;font-size:.84rem}
+.wrap{padding:30px 22px 70px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.search{flex:1;min-width:230px;position:relative}
+.search input{width:100%;padding:14px 16px 14px 44px;border:1px solid var(--line);border-radius:14px;background:white;font:inherit;outline:none;box-shadow:0 3px 12px #24385b08}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4778e622}
+.search span{position:absolute;left:15px;top:11px;font-size:1.2rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:white;color:var(--muted);padding:10px 13px;border-radius:99px;font:600 .86rem inherit;cursor:pointer}
+.filters button.active{background:#eaf0ff;border-color:#cbd8ff;color:#315ec7}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:26px 0 16px}
+.intro h2{margin:0;font-size:1.35rem}
+.count{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:19px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 38px #24385b13}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:var(--tint);padding:4px 9px;border-radius:99px}
+.card h3{margin:11px 0 6px;font-size:1.12rem;line-height:1.3}
+.card p{margin:0;color:#526078;font-size:.94rem}
+.example{margin-top:11px;padding:9px 11px;background:#f7f8fc;border-radius:10px;color:#596780;font-size:.86rem}
+.example b{color:#34445f}
+.blue{--accent:var(--blue);--tint:#edf2ff}.teal{--accent:var(--teal);--tint:#e7f8f6}
+.purple{--accent:var(--purple);--tint:#f2edfc}.orange{--accent:var(--orange);--tint:#fff4e5}
+.pink{--accent:var(--pink);--tint:#fff0f6}
+.empty{display:none;background:white;border:1px dashed #cbd3e2;border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+.process{margin-top:34px;background:linear-gradient(135deg,#eaf0ff,#e9f8f6);border:1px solid #dce6f6;border-radius:22px;padding:22px}
+.process h2{margin:0 0 5px;font-size:1.3rem}.process>p{margin:0 0 17px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.step{background:#ffffffd9;border:1px solid #dce4f1;border-radius:13px;padding:13px 11px}
+.num{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#dce7ff;color:#315ec7;font-weight:800;margin-bottom:8px}
+.step strong{display:block;font-size:.88rem;line-height:1.3}.step small{display:block;color:var(--muted);margin-top:5px;font-size:.78rem}
+.note{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
+footer{text-align:center;color:#8390a5;padding:0 20px 30px;font-size:.82rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero{padding-top:42px}}
+@media(max-width:430px){.steps{grid-template-columns:1fr}.wrap{padding-left:15px;padding-right:15px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+ <div class="eyebrow">Tanulókártyák • biológia</div>
+ <h1>Genetika és géntechnológia<br>fogalomtár</h1>
+ <p>A tananyagban szereplő fontos fogalmak rövid, érthető magyarázata. Keress rá egy kifejezésre, vagy szűrj témakör szerint!</p>
+ <div class="hero-pills"><span class="pill">🧬 DNS és gének</span><span class="pill">🧪 Géntechnológia</span><span class="pill">🦠 Molekuláris klónozás</span><span class="pill">💉 Inzulingyártás</span></div>
+</div></header>
+<main class="wrap">
+ <div class="toolbar">
+  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Fogalom keresése… (pl. plazmid, promóter)"></label>
+  <div class="filters" aria-label="Témakör szűrése">
+   <button class="active" data-filter="all">Mind</button><button data-filter="alap">Alapfogalmak</button><button data-filter="eszkoz">Eszközök és enzimek</button><button data-filter="folyamat">Eljárások</button><button data-filter="alkalmazas">Alkalmazások</button>
+  </div>
+ </div>
+ <div class="intro"><h2>Fogalmak, egyszerűen</h2><div class="count" id="count"></div></div>
+ <section class="grid" id="grid">
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Genetika</h3><p>Az élőlények öröklődésével és változatosságával, valamint a genetikai információ működésével foglalkozó tudományág.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>DNS (dezoxiribonukleinsav)</h3><p>Az örökítőanyag fő hordozója. Nukleotidokból álló molekula, amely a sejtek működéséhez és az öröklődéshez szükséges információt tárolja.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>RNS (ribonukleinsav)</h3><p>A DNS információjának felhasználásában részt vevő nukleinsav. Több típusa van; az mRNS például a fehérjeszintézishez viszi az információt.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Gén</h3><p>A DNS egy meghatározott szakasza, amely egy működő RNS vagy – sok esetben – egy fehérje előállításához szükséges információt tartalmazza.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Genom (genetikai állomány)</h3><p>Egy élőlény vagy sejt teljes genetikai információja, vagyis a genetikai állomány egésze.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Nukleotid</h3><p>A DNS és az RNS építőegysége. Egy cukorból, foszfátcsoportból és nitrogéntartalmú bázisból áll.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Bázissorrend / szekvencia</h3><p>A DNS-ben vagy RNS-ben található nukleotidbázisok pontos sorrendje. Ez hordozza a genetikai információt.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Elsődleges szerkezet</h3><p>A nukleinsav nukleotidjainak sorrendje; DNS esetén a bázisok sorrendje.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Genetikai kód</h3><p>Az a szabályrendszer, amely megadja, hogy az mRNS három bázisból álló egységei (kodonjai) mely aminosavakat jelölik.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Univerzális genetikai kód</h3><p>A genetikai kód csaknem minden élőlényben azonos jelentésű. Ez teszi lehetővé, hogy egy másik faj génjét egy gazdaszervezet is le tudja fordítani fehérjévé.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>mRNS (hírvivő RNS)</h3><p>Olyan RNS-molekula, amely a gén információját a riboszómához szállítja, ahol a fehérje készül.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Érett mRNS</h3><p>Az eukarióta sejtben feldolgozott, fehérjekódoló mRNS, amely már alkalmas arra, hogy a riboszóma lefordítsa.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>cDNS (komplementer DNS)</h3><p>RNS-minta alapján, reverz transzkriptázzal előállított DNS. Az érett mRNS-ről készített cDNS általában nem tartalmazza az eredeti gén intronjait.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Fehérje</h3><p>Aminosavakból felépülő molekula. A sejtek szerkezetében, működésében és szabályozásában sokféle feladatot lát el.</p></article>
+  <article class="card blue" data-cat="alap"><span class="tag">🧬 Alapfogalom</span><h3>Riboszóma</h3><p>A sejt fehérje-előállító részecskéje: az mRNS információja alapján aminosavakból fehérjét épít.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>DNS-polimeráz</h3><p>Olyan enzim, amely DNS-minta alapján új DNS-szálat épít. Az új szálat mindig 5′ → 3′ irányban szintetizálja.</p><div class="example"><b>Ne feledd:</b> a mintaszálat 3′ → 5′ irányban olvassa.</div></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Reverz transzkriptáz</h3><p>Olyan enzim, amely RNS-minta alapján DNS-t, például cDNS-t készít. A DNS-szálat 5′ → 3′ irányban építi.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>RNS-polimeráz</h3><p>Az átírást (transzkripciót) végző enzim: DNS-minta alapján RNS-t állít elő, 5′ → 3′ irányban.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Restrikciós endonukleáz</h3><p>Olyan enzim, amely meghatározott DNS-felismerőhelyeken elvágja a DNS-t. A géntechnológiában a vektor és az inszert megfelelő előkészítésére használható.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>DNS-ligáz</h3><p>Összekapcsolja a DNS-darabok végeit: helyreállítja a cukor-foszfát gerinc folytonosságát. Segítségével a gén a plazmidba illeszthető.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Enzim</h3><p>Biológiai katalizátor, többnyire fehérje, amely felgyorsít egy meghatározott kémiai reakciót.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Vektor</h3><p>Hordozó DNS-molekula, amelybe idegen DNS-szakaszt illesztenek, majd segítségével bejuttatják azt egy sejtbe. Gyakori vektor a plazmid.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Plazmid</h3><p>Gyakran kör alakú, a baktérium kromoszómájától elkülönülő DNS-molekula, amely önállóan is képes megkettőződni. Vektorként használható.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Inszert</h3><p>A vektorba beilleszteni kívánt DNS-szakasz, például a vizsgált gén vagy az inzulint kódoló cDNS.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Hordozó DNS</h3><p>Az a DNS-molekula, amely a beillesztett idegen DNS-szakaszt hordozza; a tananyag példájában ez a plazmid.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Ragadós vég</h3><p>A DNS lépcsőzetes elvágásakor keletkező rövid, egyszálú túlnyúlás. Komplementer ragadós véggel bázispárosodással kapcsolódhat.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Bázispárosodás</h3><p>A nitrogénbázisok szabályos kapcsolódása: DNS-ben az A a T-vel, a G a C-vel párosodik; RNS-ben az A az U-val.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Antibiotikum-rezisztencia gén</h3><p>Olyan gén, amely ellenállóvá teszi a baktériumot egy adott antibiotikummal szemben. Szelekciós jelzőként segíthet kiválasztani a plazmidot felvett sejteket.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Promóter (indítórégió)</h3><p>A DNS olyan szabályozó szakasza, amelyhez az RNS-polimeráz és a kapcsolódó fehérjék kötődnek, így innen indulhat a transzkripció.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Gazdasejt</h3><p>Az a sejt, amelybe a vektort vagy a rekombináns DNS-t bejuttatják. A példában egy baktériumsejt.</p></article>
+  <article class="card teal" data-cat="eszkoz"><span class="tag">🧪 Eszköz / enzim</span><h3>Bélbaktérium (E. coli)</h3><p>Gyakran használt baktérium, amely laboratóriumi géntechnológiai kísérletekben gazdasejtként szolgálhat.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Géntechnológia</h3><p>Olyan módszerek összessége, amelyekkel a DNS-t, a géneket vagy azok működését célzottan vizsgálják és módosítják.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Rekombináns DNS-technológia (génsebészet)</h3><p>Eltérő eredetű DNS-szakaszok mesterséges összekapcsolásán és felhasználásán alapuló géntechnológiai módszerek összessége.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Rekombináns DNS (kiméra)</h3><p>Két különböző eredetű DNS-részből létrehozott molekula. A példában egy plazmidból (vektorból) és a hozzá kapcsolt inzulingénből áll.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Molekuláris klónozás</h3><p>Egy meghatározott DNS-szakaszt tartalmazó rekombináns DNS felszaporítása gazdasejtben. A sejtek szaporodásával sok azonos DNS-másolat jön létre.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Polimeráz-láncreakció (PCR)</h3><p>Laboratóriumi, kémcsőben végzett módszer, amellyel egy kiválasztott DNS-szakasz sok másolatát állítják elő. Nem igényel élő gazdasejtet.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Transzformáció</h3><p>Idegen DNS – például plazmid – felvétele egy baktériumsejtbe.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Klónozás</h3><p>Genetikailag azonos vagy közel azonos másolatok létrehozása. A molekuláris klónozás DNS-molekulák sokszorosítását jelenti.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>DNS-szekvenálás</h3><p>A DNS nukleotidjainak pontos sorrendjét meghatározó eljárás. Egy gén vagy akár egy teljes genom bázissorrendje is leolvasható vele.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Reverz genetika</h3><p>Kiindulásként egy ismert gént célzottan módosítanak vagy kikapcsolnak, majd a következményekből következtetnek a gén feladatára.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Fehérjemérnökség (protein engineering)</h3><p>A fehérjét kódoló gén vagy a fehérje aminosavsorrendjének célzott módosítása, hogy megváltozzon a fehérje tulajdonsága vagy működése.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Génterápia</h3><p>Genetikai információ bejuttatása vagy módosítása a beteg sejtjeiben egy betegség kezelése érdekében.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Heterológ fehérjeexpresszió</h3><p>Egy gén másik faj sejtjében történő működtetése, hogy a gazdaszervezet egy idegen eredetű fehérjét termeljen, például baktérium emberi inzulint.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Transzkripció (átírás)</h3><p>Az a folyamat, amelyben a DNS egyik szakaszáról RNS – például mRNS – készül az RNS-polimeráz segítségével.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Transzláció (fordítás)</h3><p>A riboszómán zajló folyamat, amelyben az mRNS bázissorrendje alapján aminosavsorrend, vagyis fehérje készül.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Expresszió (génkifejeződés)</h3><p>Az a folyamat, amelynek során egy gén információja működő termékké – RNS-sé vagy fehérjévé – alakul.</p></article>
+  <article class="card purple" data-cat="folyamat"><span class="tag">⚙️ Eljárás</span><h3>Szelekció</h3><p>Az a kiválasztási lépés, amelyben például antibiotikumos táptalajjal elkülönítik a plazmidot felvett baktériumokat azoktól, amelyek nem vették fel.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Genetikailag módosított élőlény (GMO)</h3><p>Olyan élőlény, amelynek genetikai állományát géntechnológiai módszerrel célzottan megváltoztatták.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Génbevitel</h3><p>DNS vagy egy gén bejuttatása egy sejtbe vagy élőlénybe, hogy ott jelen legyen, esetleg működjön is.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Klónozott élőlény</h3><p>Olyan élőlény, amely egy másik élőlény genetikai másolataként jött létre; a genetikai azonosság nem feltétlenül jelent teljes környezeti vagy testi azonosságot.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Beltenyésztés</h3><p>Rokonságban álló egyedek pároztatása. Növelheti a közös örökletes változatok és a káros recesszív tulajdonságok megjelenésének esélyét.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Modellszervezet</h3><p>Kutatásra kiválasztott, jól vizsgálható élőlény, amelynek segítségével biológiai folyamatokat tanulmányoznak. A tananyag példája az E. coli.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Eukarióta sejt</h3><p>Olyan sejt, amelynek örökítőanyaga sejtmagban található. Ilyenek például az állati, növényi és gombasejtek.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Sörélesztő</h3><p>Eukarióta, egysejtű gomba, amelyet az élelmiszeriparban és biotechnológiai kutatásokban is használnak.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Táptalaj</h3><p>Tápanyagokat tartalmazó közeg, amelyen a mikroorganizmusok laboratóriumban növekedhetnek és szaporodhatnak.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Baktériumtelep (kolónia)</h3><p>Szilárd táptalajon kialakuló, szabad szemmel is látható baktériumcsoport, amely rendszerint egyetlen kiinduló sejtből szaporodott fel.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Antibiotikum</h3><p>Olyan anyag, amely elpusztítja a baktériumokat vagy gátolja a szaporodásukat. A géntechnológiai szelekcióban a rezisztenciával nem rendelkező sejtek növekedését akadályozhatja.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Inzulin</h3><p>A hasnyálmirigy béta-sejtjei által termelt hormon, amely fontos szerepet játszik a vércukorszint szabályozásában. Géntechnológiával baktériumokban vagy élesztőben is előállítható.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Növekedési hormon</h3><p>Az agyalapi mirigy által termelt hormon, amely többek között a test növekedését és anyagcseréjét szabályozza. Géntechnológiai úton is előállítható.</p></article>
+  <article class="card orange" data-cat="alkalmazas"><span class="tag">🌱 Alkalmazás</span><h3>Gyógyszeripar / biotechnológia</h3><p>Olyan területek, ahol élő sejteket, enzimeket vagy géntechnológiai módszereket használnak például gyógyszerhatóanyagok előállítására.</p></article>
+ </section>
+ <div class="empty" id="empty">Nincs találat. Próbálj másik keresőkifejezést!</div>
+ <section class="process">
+  <h2>🧫 Molekuláris klónozás – a folyamat 5 lépésben</h2>
+  <p>Az inzulingén plazmidba illesztésének és baktériumban történő felszaporításának vázlata.</p>
+  <div class="steps">
+   <div class="step"><div class="num">1</div><strong>Összekapcsolás</strong><small>Inszert + plazmid → rekombináns DNS</small></div>
+   <div class="step"><div class="num">2</div><strong>Bejuttatás</strong><small>A rekombináns plazmid a gazdasejtbe kerül.</small></div>
+   <div class="step"><div class="num">3</div><strong>Felszaporítás</strong><small>A plazmid megkettőződik a sejtben.</small></div>
+   <div class="step"><div class="num">4</div><strong>Szelekció</strong><small>Antibiotikumos táptalajra helyezés.</small></div>
+   <div class="step"><div class="num">5</div><strong>Kolóniák</strong><small>A megfelelő rezisztenciájú baktériumok telepeket alkotnak.</small></div>
+  </div>
+ </section>
+ <p class="note">Tanulási segédanyag a megadott tananyagrész alapján. A fogalmak rövidített, középiskolai szintű magyarázatok.</p>
+</main>
+<footer>🧬 Genetika • Fogalomtár</footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], buttons=[...document.querySelectorAll('.filters button')];
+let category='all';
+function update(){
+ const q=search.value.trim().toLocaleLowerCase('hu');let shown=0;
+ cards.forEach(card=>{
+  const matchText=card.innerText.toLocaleLowerCase('hu').includes(q);
+  const matchCat=category==='all'||card.dataset.cat===category;
+  const visible=matchText&&matchCat;card.style.display=visible?'':'none';if(visible)shown++;
+ });
+ document.getElementById('count').textContent=shown+' fogalom';
+ document.getElementById('empty').style.display=shown?'none':'block';
+}
+search.addEventListener('input',update);
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+ buttons.forEach(b=>b.classList.remove('active'));btn.classList.add('active');category=btn.dataset.filter;update();
+}));
+update();
+</script>
+</body></html>
